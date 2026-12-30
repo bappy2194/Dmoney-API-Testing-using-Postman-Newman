@@ -1,0 +1,86 @@
+# Dmoney Newman B19
+
+## Project Summary
+
+API test automation suite for the **Dmoney** mobile money application, built with [Postman](https://www.postman.com/) collections and run headlessly via [Newman](https://github.com/postmanlabs/newman). It exercises the full user journey — from account creation to money transfers — across Admin, System, Agent, and Customer roles, including both positive and negative test cases, and produces a styled HTML test report.
+
+### What the collection tests
+
+| Folder | Covered scenarios |
+|---|---|
+| **Admin** | Login, create Customer/Agent/Merchant, view user list, activate accounts, negative cases (invalid login credentials, duplicate email, missing required field) |
+| **System** | System login, deposit funds to an Agent |
+| **Agent** | Login, OTP verification, deposit to Customer, negative cases (insufficient balance, invalid account, invalid/zero amount) |
+| **Customer1** | Login, OTP verification, send money to Customer2, negative cases (insufficient balance, invalid receiver, invalid/zero amount) |
+| **Customer2** | Login, OTP verification, cash-out from Agent, pay Merchant, negative cases (insufficient balance, invalid merchant account, invalid/zero amount) |
+
+Auth tokens and OTPs are captured from responses and chained into collection variables, so the whole run simulates a realistic end-to-end money flow: Admin onboards users (including the Merchant account) → System funds an Agent → Agent deposits to a Customer → Customer sends/cashes out/pays a Merchant. 25 test cases (48 assertions) cover both positive and negative scenarios. The other 9 requests (logins, OTP verification, user list) are setup steps without assertions.
+
+## Technologies
+
+- **Node.js** — runtime
+- **Newman** (`newman`) — CLI collection runner for Postman
+- **newman-reporter-htmlextra** — generates a rich HTML test report
+- **Postman Collection** (`collection/Dmoney-B19-M.postman_collection.json`) — API test cases
+
+## Project Structure
+
+```
+dmoney-newman-b19/
+├── collection/
+│   └── Dmoney-B19-M.postman_collection.json   # Postman collection with API test requests
+├── Reports/
+│   └── report.html       # Generated HTML test report (created after a run)
+├── Report.js             # Script that runs the collection via Newman
+└── package.json
+```
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) (includes npm)
+- Git
+
+## Clone the Project
+
+```bash
+git clone <repository-url>
+cd dmoney-newman-b19
+```
+
+## Start the Backend
+
+The tests need the Dmoney API running at `http://localhost:5000`. Set `DEFAULT_OTP=0000` in the backend `.env`, because the OTP requests use this value.
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Run the Tests
+
+```bash
+npm test
+```
+
+This runs `Report.js`, which executes the Postman collection (`collection/Dmoney-B19-M.postman_collection.json`) through Newman and generates an HTML report at `Reports/report.html`. Open that file in a browser to view detailed results.
+
+## Newman Report
+
+Latest run: 34 requests, 48 assertions, 45 passed, 3 failed (see [Known Issues](#known-issues)).
+
+<!-- TODO: paste the screenshot of Reports/report.html here -->
+
+## Known Issues
+
+| Test case | Expected | Actual |
+|---|---|---|
+| Create Customer - Duplicate Email | 400, 409 or 422 | 208 Already Reported |
+| Create Customer - Missing Required Field (status) | 400 | 500 Internal Server Error |
+| Create Customer - Missing Required Field (message) | Mentions "email" | "Error creating user" |
+
+## Documentation
+[Dmoney-B19-M API Documentation](https://documenter.getpostman.com/view/18178069/2sBYPzXB5c)
+
+## Test Cases
+[Postman Collection — Dmoney-B19-M.postman_collection.json](collection/Dmoney-B19-M.postman_collection.json)
