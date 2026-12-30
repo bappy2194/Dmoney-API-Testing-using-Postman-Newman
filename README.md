@@ -14,7 +14,7 @@ API test automation suite for the **Dmoney** mobile money application, built wit
 | **Customer1** | Login, OTP verification, send money to Customer2, negative cases (insufficient balance, invalid receiver, invalid/zero amount) |
 | **Customer2** | Login, OTP verification, cash-out from Agent, pay Merchant, negative cases (insufficient balance, invalid merchant account, invalid/zero amount) |
 
-Auth tokens and OTPs are captured from responses and chained into collection variables, so the whole run simulates a realistic end-to-end money flow: Admin onboards users (including the Merchant account) → System funds an Agent → Agent deposits to a Customer → Customer sends/cashes out/pays a Merchant. 25 test cases (48 assertions) cover both positive and negative scenarios. The other 9 requests (logins, OTP verification, user list) are setup steps without assertions.
+Auth tokens and user IDs are captured from responses and chained into collection variables, so the whole run simulates a realistic end-to-end money flow: Admin onboards users (including the Merchant account) → System funds an Agent → Agent deposits to a Customer → Customer sends/cashes out/pays a Merchant. 25 test cases (48 assertions) cover both positive and negative scenarios. The other 9 requests (logins, OTP verification, user list) are setup steps without assertions.
 
 ## Technologies
 
@@ -26,11 +26,13 @@ Auth tokens and OTPs are captured from responses and chained into collection var
 ## Project Structure
 
 ```
-dmoney-newman-b19/
+Dmoney-API-Testing-using-Postman-Newman/
 ├── collection/
 │   └── Dmoney-B19-M.postman_collection.json   # Postman collection with API test requests
 ├── Reports/
 │   └── report.html       # Generated HTML test report (created after a run)
+├── screenshots/
+│   └── newman-report.png # Report screenshot used in this README
 ├── Report.js             # Script that runs the collection via Newman
 └── package.json
 ```
@@ -43,8 +45,8 @@ dmoney-newman-b19/
 ## Clone the Project
 
 ```bash
-git clone <repository-url>
-cd dmoney-newman-b19
+git clone https://github.com/bappy2194/Dmoney-API-Testing-using-Postman-Newman.git
+cd Dmoney-API-Testing-using-Postman-Newman
 ```
 
 ## Start the Backend
@@ -69,7 +71,7 @@ This runs `Report.js`, which executes the Postman collection (`collection/Dmoney
 
 Latest run: 34 requests, 48 assertions, 45 passed, 3 failed (see [Known Issues](#known-issues)).
 
-<!-- TODO: paste the screenshot of Reports/report.html here -->
+![Newman report dashboard](screenshots/newman-report.png)
 
 ## Known Issues
 
