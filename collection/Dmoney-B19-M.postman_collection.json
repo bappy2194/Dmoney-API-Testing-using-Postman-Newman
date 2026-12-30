@@ -733,8 +733,8 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Status code is 400/409 for duplicate email', function () {",
-                  "    pm.expect([400,409,422]).to.include(pm.response.code);",
+                  "pm.test('Duplicate Email - Status code is 208 and message is User already exists', function () {",
+                  "    pm.response.to.have.status(208); pm.expect(pm.response.json().message).to.eql('User already exists');",
                   "});"
                 ],
                 "type": "text/javascript",
@@ -1982,23 +1982,23 @@
     },
     {
       "key": "customer2Phone",
-      "value": "01796653236"
+      "value": "01715357218"
     },
     {
       "key": "customer2Email",
-      "value": "ziaur.bappy+customer2+b19+1040@gmail.com"
+      "value": "ziaur.bappy+customer2+b19+8251@gmail.com"
     },
     {
       "key": "customer1Phone",
-      "value": "01713800792"
+      "value": "01757426210"
     },
     {
       "key": "customer1Email",
-      "value": "ziaur.bappy+customer1+b19+8324@gmail.com"
+      "value": "ziaur.bappy+customer1+b19+8485@gmail.com"
     },
     {
       "key": "customer1_id",
-      "value": 129
+      "value": 133
     },
     {
       "key": "baseUrl",
@@ -2006,31 +2006,31 @@
     },
     {
       "key": "customer2_id",
-      "value": 130
+      "value": 134
     },
     {
       "key": "agent_Email",
-      "value": "ziaur.bappy+agent+b19+2176@gmail.com"
+      "value": "ziaur.bappy+agent+b19+8168@gmail.com"
     },
     {
       "key": "agent_Phone",
-      "value": "01724892078"
+      "value": "01776861764"
     },
     {
       "key": "agent_id",
-      "value": 131
+      "value": 135
     },
     {
       "key": "Merchant_Email",
-      "value": "ziaur.bappy+Merchant+b19+9837@gmail.com"
+      "value": "ziaur.bappy+Merchant+b19+4112@gmail.com"
     },
     {
       "key": "Merchant_Phone",
-      "value": "01868283620"
+      "value": "01835784080"
     },
     {
       "key": "Merchant_id",
-      "value": 132
+      "value": 136
     },
     {
       "key": "system_token",
@@ -2042,11 +2042,11 @@
     },
     {
       "key": "customer1_token",
-      "value": ""
+      "secret": true
     },
     {
       "key": "customer2_token",
-      "value": ""
+      "secret": true
     },
     {
       "key": "system_Email",
@@ -2058,7 +2058,7 @@
     },
     {
       "key": "lastDepositCommission",
-      "value": ""
+      "value": 50
     },
     {
       "key": "depositCommissionRate",

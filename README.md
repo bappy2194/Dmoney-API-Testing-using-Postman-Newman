@@ -69,7 +69,7 @@ This runs `Report.js`, which executes the Postman collection (`collection/Dmoney
 
 ## Newman Report
 
-Latest run: 34 requests, 48 assertions, 45 passed, 3 failed (see [Known Issues](#known-issues)).
+Latest run: 34 requests, 48 assertions, 46 passed, 2 failed (see [Known Issues](#known-issues)).
 
 ![Newman report dashboard](screenshots/newman-report.png)
 
@@ -77,12 +77,11 @@ Latest run: 34 requests, 48 assertions, 45 passed, 3 failed (see [Known Issues](
 
 | Test case | Expected | Actual |
 |---|---|---|
-| Create Customer - Duplicate Email | 400, 409 or 422 | 208 Already Reported |
 | Create Customer - Missing Required Field (status) | 400 | 500 Internal Server Error |
 | Create Customer - Missing Required Field (message) | Mentions "email" | "Error creating user" |
 
 ## Documentation
-[Dmoney-B19-M API Documentation](https://documenter.getpostman.com/view/18178069/2sBYPzXB5c)
+[Dmoney-B19-M API Documentation](https://documenter.getpostman.com/view/18178069/2sBYPzXBA2)
 
 ## Test Cases
 [Postman Collection — Dmoney-B19-M.postman_collection.json](collection/Dmoney-B19-M.postman_collection.json)
